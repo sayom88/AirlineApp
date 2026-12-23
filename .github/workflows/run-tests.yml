@@ -1,0 +1,49 @@
+name: Run tests
+
+# The trigger: any code uploaded to this repo, on any branch
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get the new app code
+        uses: actions/checkout@v7
+        with:
+          path: app
+
+      - name: Get the Playwright tests
+        uses: actions/checkout@v7
+        with:
+          repository: sayom88/TestAutoRepo
+          path: tests
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Start the app
+        run: |
+          python3 -m http.server 8000 --directory app/site > /dev/null 2>&1 &
+          curl --silent --fail --retry 10 --retry-connrefused --retry-delay 1 http://localhost:8000 > /dev/null
+
+      - name: Run the tests against the app
+        working-directory: tests
+        env:
+          BASE_URL: http://localhost:8000
+        run: |
+          npm ci
+          npm test
+
+      - name: Save the test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: tests/playwright-report/
+          if-no-files-found: ignore

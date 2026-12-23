@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monsoon Airways: practice booking site</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>Monsoon Airways</header>
+  <main>
+    <section id="search">
+      <h1>Find a fare</h1>
+      <div class="trip">
+        <button type="button" id="one-way" aria-pressed="true">One way</button>
+        <button type="button" id="round-trip" aria-pressed="false">Round trip</button>
+      </div>
+      <form novalidate>
+        <label>Starting point <select id="origin"></select></label>
+        <label>Arriving at <select id="destination"></select></label>
+        <label>Travel date <input type="date" id="departure"></label>
+        <label>Return <input type="date" id="return" disabled></label>
+        <label>Adults <select id="adults"></select></label>
+        <label>Children <select id="children"></select></label>
+        <label>Infants <select id="infants"></select></label>
+        <label>Cabin
+          <select id="cabin">
+            <option>Economy</option>
+            <option>Business</option>
+          </select>
+        </label>
+        <button type="submit">See fares</button>
+      </form>
+      <p role="alert" id="error"></p>
+    </section>
+    <section id="results" hidden></section>
+  </main>
+  <footer>A made-up airline for test practice. No real flights or payments. Test mode: standard</footer>
+  <script src="app.js"></script>
+</body>
+</html>
