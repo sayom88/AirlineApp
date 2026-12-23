@@ -50,7 +50,7 @@ function findFlights({ from, to, date, cabin, roundTrip }) {
 function readSearch() {
   return {
     from: $('origin').value,
-    to: 'BLR',
+    to: $('destination').value,
     date: $('departure').value,
     returnDate: $('return').value,
     roundTrip: !$('return').disabled,
